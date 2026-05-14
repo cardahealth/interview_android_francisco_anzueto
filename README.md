@@ -21,9 +21,13 @@ service.connect(sensorIds.first()).collect { state ->
 ```
 ## Constructor
 `scope: CoroutineScope` -- Determines the scope on which this serice will run. By default `CoroutineScope(Dispatchers.Default)`
+
 `minDelay: Long` -- The minimum random delay during this service's operations. By default `1_000L`
+
 `maxDelay: Long` -- The maximum random delay during this service's operations. By default `3_000L`
+
 `callsErrorProbability: Int` -- The probability of this service's methods randomly throwing an error, expressed as a percentage. By default `10`
+
 `dataErrorProbability: Int` -- The probability of this service's sensor data stream of randomly throwing an error every second, expressed as a percentage. By default `5`
 
 ### discover() method
@@ -59,8 +63,11 @@ Provides API endpoints to receive information about sensors available to the use
 
 ## Constructor
 `scope: CoroutineScope` -- Determines the scope on which this serice will run. By default `CoroutineScope(Dispatchers.Default)`
+
 `minDelay: Long` -- The minimum random delay during this service's operations. By default `1_000L`
+
 `maxDelay: Long` -- The maximum random delay during this service's operations. By default `3_000L`
+
 `errorProbability: Int` -- The probability of this service's methods randomly throwing an error, expressed as a percentage. By default `10`
 
 ### reportHR(data: String) method

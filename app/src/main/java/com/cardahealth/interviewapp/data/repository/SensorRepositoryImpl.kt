@@ -9,6 +9,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import java.nio.ByteBuffer
 
 class SensorRepositoryImpl(
     private val sensorService: SensorService = SensorService(
@@ -21,6 +22,8 @@ class SensorRepositoryImpl(
         )
     )
 ): SensorRepository {
+
+    // SharedFlow
 
     override suspend fun discover(): List<String> {
         return sensorService.discover()
@@ -35,5 +38,9 @@ class SensorRepositoryImpl(
                 else -> error("Unknown state: $state")
             }
         }
+    }
+
+    override fun getDataFlow(id: String): Flow<ByteBuffer> {
+        return sensorService.getDataFlow(id)
     }
 }
